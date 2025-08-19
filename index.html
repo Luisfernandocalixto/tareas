@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tareas</title>
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div id="taskApp" class="col-sm-8 col-sm-offset-2">
+            <h1> {{ nameApp }} </h1>
+
+            <div class="panel panel-default">
+
+                <form @submit.prevent="addTasks" class="app-form">
+                    <h2 class="text-center">Agregar nueva tarea</h2>
+                    <div class="mb-3">
+                        <input type="text" v-model="tasks.title" class="form-control">
+
+                    </div>
+
+                    <div class="mb-3">
+                        <input type="submit" value="Agregar tarea" class="btn btn-primary w-100">
+
+                    </div>
+                </form>
+            </div>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Hecho!</th>
+                        <th>Tarea</th>
+                        <th>Opciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr v-for="task in tasks">
+                        <td><input type="checkbox" name="" v-model="task.done"></td>
+                        <td  :class="{'text-decoration-line-through': task.done}"><span>{{task.title}}</span></td>
+                        <td><button @click="deleteTask(task)" class="btn btn-block btn-danger">Eliminar</button></td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <script type="module">
+        import { createApp, ref } from './js/vue.esm-browser.js'
+
+        createApp({
+            setup() {
+                const nameApp = ref('Tareas Vue.js')
+                const tasks = ref([
+                    { title: 'tarea 1', done: true },
+                    { title: 'tarea 2', done: false },
+                    { title: 'tarea 3', done: false },
+                    { title: 'tarea 4', done: false },
+                ])
+
+
+                const deleteTask = (task) => {
+                    tasks.value.splice(tasks.value.indexOf(task), 1)
+                }
+
+
+                function addTasks(event) {
+                    event.preventDefault();
+                    tasks.value.push({ title: tasks.value.title, done: false })
+                    tasks.value.title = ''
+                    
+                }
+                
+                    
+                return {
+                    nameApp,
+                    tasks,
+                    deleteTask,
+                    addTasks, 
+                }
+            }
+        }).mount('#taskApp')
+    </script>
+    <script type="module" src="/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
